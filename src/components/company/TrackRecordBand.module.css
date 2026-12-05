@@ -1,0 +1,206 @@
+.section {
+  background-color: var(--color-charcoal);
+  color: var(--color-white);
+  padding-block: clamp(48px, 6vw, 72px);
+}
+
+.topRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  padding-bottom: var(--space-8);
+  border-bottom: 1px solid var(--color-border-dark);
+}
+
+.titleCol {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.cyanSlash {
+  display: inline-block;
+  width: 2px;
+  height: 28px;
+  margin-top: 3px;
+  background-color: var(--color-cyan);
+  transform: skewX(-18deg);
+  flex-shrink: 0;
+}
+
+.heading {
+  font-family: var(--font-display-family);
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--color-white);
+}
+
+.leadList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.leadItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-family: var(--font-sans-family);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--color-muted-dark);
+}
+
+.leadDot {
+  width: 6px;
+  height: 6px;
+  margin-top: 8px;
+  background-color: var(--color-cyan);
+  flex-shrink: 0;
+}
+
+.recordsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-bottom: 1px solid var(--color-border-dark);
+}
+
+.recordCell {
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid var(--color-border-dark);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.recordCell:last-child {
+  border-bottom: 0;
+}
+
+.recordLabel {
+  font-family: var(--font-mono-family);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-white);
+}
+
+.recordMetric {
+  font-family: var(--font-display-family);
+  font-size: clamp(1.75rem, 2.3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+  /* #00D1DF achieves 9.58:1 AAA contrast on #111820 */
+  color: var(--color-cyan);
+}
+
+.recordDesc {
+  font-family: var(--font-sans-family);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-muted-dark);
+}
+
+.footerBar {
+  padding-top: var(--space-6);
+}
+
+.portfolioLink {
+  min-height: 44px;
+  padding: 8px 0 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--color-cyan);
+  font-family: var(--font-mono-family);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-white);
+  transition: color var(--transition-fast);
+}
+
+.portfolioLink:hover {
+  color: var(--color-cyan);
+}
+
+.portfolioArrow {
+  color: var(--color-cyan);
+}
+
+@media (min-width: 640px) {
+  .recordsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .recordCell {
+    padding: var(--space-6);
+  }
+
+  .recordCell:nth-child(odd) {
+    padding-left: 0;
+  }
+
+  .recordCell:nth-child(even) {
+    border-left: 1px solid var(--color-border-dark);
+    padding-right: 0;
+  }
+
+  .recordCell:last-child {
+    grid-column: 1 / -1;
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (min-width: 960px) {
+  .topRow {
+    grid-template-columns: 4fr 8fr;
+    gap: var(--space-8);
+    align-items: center;
+  }
+}
+
+@media (min-width: 1180px) {
+  .recordsGrid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .recordCell {
+    padding: var(--space-6) var(--space-5, 20px);
+    border-bottom: 0;
+    border-left: 1px solid var(--color-border-dark);
+  }
+
+  .recordCell:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .recordCell:nth-child(odd) {
+    padding-left: var(--space-5, 20px);
+  }
+
+  .recordCell:first-child:nth-child(odd) {
+    padding-left: 0;
+  }
+
+  .recordCell:nth-child(even) {
+    padding-right: var(--space-5, 20px);
+  }
+
+  .recordCell:last-child {
+    grid-column: auto;
+    padding-left: var(--space-5, 20px);
+    padding-right: 0;
+    border-left: 1px solid var(--color-border-dark);
+  }
+}

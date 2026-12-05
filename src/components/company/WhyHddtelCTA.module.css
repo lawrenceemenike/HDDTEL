@@ -1,0 +1,114 @@
+.section {
+  background-color: var(--color-cyan);
+  color: var(--color-ink);
+  padding-block: clamp(36px, 4.5vw, 52px);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+.heading {
+  font-family: var(--font-display-family);
+  font-size: clamp(2.125rem, 3.2vw, 2.875rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  /* #101820 achieves 9.60:1 AAA contrast on #00D1DF */
+  color: var(--color-ink);
+}
+
+.reasonsList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reasonItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: var(--font-sans-family);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--color-ink);
+}
+
+.reasonMarker {
+  width: 7px;
+  height: 7px;
+  margin-top: 7px;
+  background-color: var(--color-ink);
+  flex-shrink: 0;
+}
+
+.ctaCol {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.ctaBlock {
+  width: 100%;
+  min-height: 68px;
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
+  background-color: var(--color-charcoal);
+  border: 1px solid var(--color-charcoal);
+  border-radius: var(--radius-sharp);
+  text-align: left;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.ctaBlock:hover {
+  background-color: #000000;
+  border-color: var(--color-white);
+}
+
+.ctaHeadline {
+  font-family: var(--font-display-family);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--color-white);
+}
+
+.ctaActionRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono-family);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-cyan);
+}
+
+@media (min-width: 640px) {
+  .ctaBlock {
+    width: auto;
+    min-width: 270px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: auto 1fr auto;
+    gap: clamp(28px, 3.5vw, 48px);
+  }
+
+  .ctaCol {
+    justify-content: flex-end;
+  }
+}

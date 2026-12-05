@@ -1,0 +1,148 @@
+.section {
+  background-color: var(--color-white);
+  padding-block: clamp(48px, 6vw, 72px);
+}
+
+.headerBlock {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: var(--space-6);
+}
+
+.cyanSlash {
+  display: inline-block;
+  width: 2px;
+  height: 24px;
+  background-color: var(--color-cyan);
+  transform: skewX(-18deg);
+  flex-shrink: 0;
+}
+
+.heading {
+  font-family: var(--font-display-family);
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.tableWrap {
+  display: none;
+}
+
+.mobileList {
+  border-top: 1px solid var(--color-border);
+}
+
+.mobileCard {
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.mobileTitle {
+  font-family: var(--font-mono-family);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  margin-bottom: var(--space-2);
+}
+
+.mobileSpecs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mobileSpecRow {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 10px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.mobileKey {
+  font-family: var(--font-mono-family);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--color-cyan-ink);
+  padding-top: 2px;
+}
+
+.mobileVal {
+  color: var(--color-muted);
+}
+
+@media (min-width: 768px) {
+  .mobileList {
+    display: none;
+  }
+
+  .tableWrap {
+    display: block;
+    width: 100%;
+    border-top: 2px solid var(--color-ink);
+  }
+
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .table thead th {
+    padding: 14px 16px;
+    background-color: var(--color-paper);
+    border-bottom: 1px solid var(--color-border);
+    font-family: var(--font-mono-family);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+  }
+
+  .table thead th:first-child {
+    padding-left: 16px;
+    width: 18%;
+  }
+
+  .table tbody tr {
+    border-bottom: 1px solid var(--color-border);
+    transition: background-color var(--transition-fast);
+  }
+
+  .table tbody tr:hover {
+    background-color: var(--color-paper);
+  }
+
+  .table tbody td {
+    padding: 15px 16px;
+    vertical-align: top;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .cellLocation {
+    font-family: var(--font-mono-family);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--color-ink);
+  }
+
+  .cellAddress {
+    color: var(--color-ink);
+  }
+
+  .cellRole,
+  .cellFacility {
+    color: var(--color-muted);
+  }
+}

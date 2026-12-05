@@ -1,0 +1,109 @@
+.section {
+  background-color: var(--color-white);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+}
+
+.labelCol {
+  padding-block: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cyanBar {
+  width: 3px;
+  height: 18px;
+  background-color: var(--color-cyan);
+  transform: skewX(-18deg);
+  flex-shrink: 0;
+}
+
+.label {
+  font-family: var(--font-mono-family);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.itemsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.itemCell {
+  padding: var(--space-4) var(--space-3);
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.itemCell:nth-child(odd) {
+  padding-left: 0;
+}
+
+.itemCell:nth-child(even) {
+  border-left: 1px solid var(--color-border);
+}
+
+.itemCell:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+
+.itemText {
+  font-family: var(--font-mono-family);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+@media (min-width: 960px) {
+  .row {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    align-items: stretch;
+  }
+
+  .labelCol {
+    padding-block: var(--space-6);
+    padding-right: var(--space-6);
+    border-bottom: 0;
+    border-right: 1px solid var(--color-border);
+  }
+
+  .itemsGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .itemCell {
+    padding: var(--space-6) var(--space-4);
+    justify-content: flex-start;
+    text-align: left;
+    border-bottom: 0;
+    border-left: 1px solid var(--color-border);
+  }
+
+  .itemCell:first-child {
+    border-left: 0;
+    padding-left: var(--space-5, 20px);
+  }
+
+  .itemCell:nth-child(odd) {
+    padding-left: var(--space-4);
+  }
+
+  .itemCell:first-child:nth-child(odd) {
+    padding-left: var(--space-5, 20px);
+  }
+}

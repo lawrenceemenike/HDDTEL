@@ -1,0 +1,221 @@
+.section {
+  background-color: var(--color-paper);
+  padding-block: var(--space-12);
+}
+
+.headerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.eyebrowTitle {
+  font-family: var(--font-mono-family);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.headerAction {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-ink);
+  padding: 6px 0;
+  font-family: var(--font-mono-family);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.headerAction:hover {
+  color: var(--color-cyan-ink);
+  border-color: var(--color-cyan-ink);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  align-items: stretch;
+}
+
+.card {
+  height: 100%;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sharp);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.mediaWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: var(--color-paper);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.cardImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.idBadge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  background-color: var(--color-cyan);
+  color: var(--color-ink);
+  font-family: var(--font-mono-family);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  border-radius: 0;
+}
+
+.titleBar {
+  width: 100%;
+  min-height: 68px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  background-color: var(--color-white);
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  transition: background-color var(--transition-fast);
+}
+
+.titleBar:hover {
+  background-color: var(--color-paper);
+}
+
+.cardTitle {
+  font-family: var(--font-display-family);
+  font-size: clamp(1.3125rem, 1.55vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.cardArrow {
+  flex-shrink: 0;
+  color: var(--color-cyan-ink);
+  transition: transform var(--transition-fast);
+}
+
+.titleBar:hover .cardArrow {
+  transform: translate(2px, -2px);
+}
+
+.specTable {
+  flex: 1;
+  padding: 4px 20px 10px;
+}
+
+.specRow {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: 9px 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.specRow:last-child {
+  border-bottom: 0;
+}
+
+.specKey {
+  font-family: var(--font-mono-family);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.specValue {
+  font-family: var(--font-mono-family);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--color-ink);
+}
+
+.cardFooter {
+  margin-top: auto;
+  padding: 12px 20px;
+  background-color: var(--color-paper);
+  border-top: 1px solid var(--color-border);
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.statusIndicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 8px;
+  background-color: var(--color-cyan-tint);
+  border: 1px solid var(--color-cyan);
+  font-family: var(--font-mono-family);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  width: fit-content;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-ink);
+  flex-shrink: 0;
+}
+
+@media (min-width: 960px) {
+  .section {
+    padding-block: var(--space-16);
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+  }
+
+  .specRow,
+  .cardFooter {
+    grid-template-columns: 88px 1fr;
+  }
+}
+
+@media (min-width: 1280px) {
+  .specRow,
+  .cardFooter {
+    grid-template-columns: 98px 1fr;
+  }
+}

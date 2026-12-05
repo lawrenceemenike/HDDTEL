@@ -1,0 +1,246 @@
+.section {
+  padding-block: clamp(44px, 5vw, 60px);
+}
+
+.surfaceWhite {
+  background-color: var(--color-white);
+}
+
+.surfacePaper {
+  background-color: var(--color-paper);
+  border-top: 1px solid var(--color-border);
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin-bottom: var(--space-4);
+}
+
+.headingWrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.cyanSlash {
+  display: inline-block;
+  width: 2px;
+  height: 24px;
+  background-color: var(--color-cyan);
+  transform: skewX(-18deg);
+  flex-shrink: 0;
+}
+
+.heading {
+  font-family: var(--font-display-family);
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.headerRule {
+  display: none;
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-border);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.entry {
+  padding-block: clamp(24px, 3vw, 32px);
+  border-bottom: 1px solid var(--color-border);
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  grid-template-areas:
+    'portrait identity'
+    'bio bio';
+  gap: 14px 16px;
+  align-items: start;
+}
+
+.entry:last-child {
+  border-bottom: 0;
+}
+
+.portraitCol {
+  grid-area: portrait;
+  width: 84px;
+}
+
+.identityCol {
+  grid-area: identity;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.nameRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.smallSlash {
+  display: inline-block;
+  width: 2px;
+  height: 18px;
+  margin-top: 3px;
+  background-color: var(--color-cyan);
+  transform: skewX(-18deg);
+  flex-shrink: 0;
+}
+
+.name {
+  font-family: var(--font-display-family);
+  font-size: clamp(1.375rem, 1.8vw, 1.625rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.designation {
+  margin-top: 4px;
+  padding-left: 12px;
+  font-family: var(--font-mono-family);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-cyan-ink);
+}
+
+.bioCol {
+  grid-area: bio;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.paragraph {
+  font-family: var(--font-sans-family);
+  font-size: 0.9375rem;
+  line-height: 1.58;
+  color: var(--color-muted);
+}
+
+.expandedBlock {
+  margin-top: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.bulletList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 2px;
+}
+
+.bulletItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: var(--font-sans-family);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+.bulletDot {
+  width: 5px;
+  height: 5px;
+  margin-top: 8px;
+  background-color: var(--color-cyan-dark);
+  flex-shrink: 0;
+}
+
+.toggleButton {
+  margin-top: auto;
+  min-height: 44px;
+  padding: 14px 0 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-ink);
+  font-family: var(--font-mono-family);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.toggleButton:hover {
+  color: var(--color-cyan-ink);
+  border-color: var(--color-cyan-ink);
+}
+
+@media (min-width: 540px) {
+  .entry {
+    grid-template-columns: 124px 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      'portrait identity'
+      'portrait bio';
+    gap: 10px 22px;
+  }
+
+  .portraitCol {
+    width: 124px;
+  }
+}
+
+@media (min-width: 768px) {
+  .headingWrap {
+    flex: 0 1 auto;
+    flex-shrink: 0;
+    align-items: center;
+  }
+
+  .headerRule {
+    display: block;
+  }
+}
+
+@media (min-width: 960px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: clamp(32px, 4vw, 52px);
+  }
+
+  .entry {
+    grid-template-columns: 144px 1fr;
+  }
+
+  .portraitCol {
+    width: 144px;
+  }
+
+  /* Keep the last row clean without trailing bottom borders */
+  .entry:nth-last-child(1) {
+    border-bottom: 0;
+  }
+
+  .entry:nth-child(odd):nth-last-child(2) {
+    border-bottom: 0;
+  }
+}

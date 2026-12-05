@@ -1,0 +1,49 @@
+.frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background-color: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sharp);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.portraitImage {
+  object-fit: cover;
+  object-position: top center;
+}
+
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #EEF2F5;
+  border-top: 2px solid var(--color-cyan);
+  text-align: center;
+  padding: 12px;
+}
+
+.placeholderOnPaper {
+  background-color: #E6ECEF;
+}
+
+.initials {
+  font-family: var(--font-display-family);
+  font-size: 2.375rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+}
+
+.pendingLabel {
+  font-family: var(--font-mono-family);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}

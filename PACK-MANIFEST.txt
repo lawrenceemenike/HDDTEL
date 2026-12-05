@@ -1,0 +1,7 @@
+ENIKKOM ANTIGRAVITY HANDOVER PACK
+Generated: 2026-12-05
+Reference image: approved-homepage-reference.png (user supplied, 1024 x 1536)
+Build scope: Homepage only
+Primary agent instructions: AGENT.md
+Specialist UX/UI agent: .agents/agents/enikkom-industrial-ux-ui/agent.md
+User handoff prompt: HANDOFF-PROMPT.md
